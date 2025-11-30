@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Profissional</title>
+<link rel="stylesheet" href="form1.css">
+<link rel="icon" href="mario.png">
+<link href="https://fonts.googleapis.com/css2?family=Electrolize&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<main>
+<h1 id="main-title">Cadastro de Candidato Profissional</h1>
+
+<form action="https://formspree.io/f/xpwyjbpr" method="post">
+
+<fieldset>
+<legend><i class="fas fa-user-circle"></i> Informações Pessoais</legend>
+
+<label class="m1" for="nome"><i class="fas fa-user"></i> Nome Completo:</label>
+<input type="text" id="nome" size="9" value="" maxlength="100" placeholder="Seu nome completo" required name="Nome:">
+
+<label class="m1" for="dataNascimento"><i class="fas fa-calendar-alt"></i> Data de Nascimento:</label>
+<input type="date" id="dataNascimento" size="9" required name="Data de Nascimento:">
+
+<label class="m1" for="idade"><i class="fas fa-child"></i> Idade:</label>
+<input type="text" id="idade" required size="9" maxlength="3" placeholder="000" name="Idade:">
+
+<label class="m1"><i class="fas fa-venus-mars"></i> Sexo Biológico:</label>
+<div class="radio-group">
+<label><input type="radio" name="sexo" value="feminino" required> Feminino</label>
+<label><input type="radio" name="sexo" value="masculino"> Masculino</label>
+</div>
+
+<label class="m1" for="cpf"><i class="fas fa-id-card"></i> CPF:</label>
+<input type="text" size="9" maxlength="14" id="cpf" placeholder="000.000.000-00" required name="CPF:">
+
+<label class="m1" for="estadoCivil"><i class="fas fa-ring"></i> Estado Civil:</label>
+<select class="b1" id="estadoCivil" name="Estado Civil" required>
+<option value="" disabled selected>Selecione</option>
+<option value="solteiro">Solteiro</option>
+<option value="casado">Casado</option>
+<option value="viuvo">Viúvo</option>
+<option value="divorciado">Divorciado</option>
+</select>
+
+</fieldset>
+
+<fieldset>
+<legend><i class="fas fa-map-marker-alt"></i> Informações de Contato e Endereço</legend>
+
+<label for="rua" class="m1"><i class="fas fa-road"></i> Rua, Nº:</label>
+<input type="text" id="rua" size="9" required maxlength="100" placeholder="Ex: Av. Principal, 100" name="Rua,nº:">
+
+<label for="complemento" class="m1"><i class="fas fa-building"></i> Complemento:</label>
+<input type="text" id="complemento" size="9" name="Complemento:">
+
+<label for="bairro" class="m1"><i class="fas fa-city"></i> Bairro:</label>
+<input type="text" id="bairro" required size="9" name="Bairro:">
+
+<label for="cep" class="m1"><i class="fas fa-mail-bulk"></i> CEP:</label>
+<input type="text" required placeholder="00000-000" id="cep" size="9" maxlength="9" name="CEP:">
+
+<label class="m1" for="uf"><i class="fas fa-globe-americas"></i> UF:</label>
+<select id="uf" name="UF" required>
+<option value="" disabled selected>Selecione o Estado</option>
+<option value="SP">SP</option>
+<option value="AC">AC</option>
+<option value="AL">AL</option>
+<option value="AM">AM</option>
+<option value="AP">AP</option>
+<option value="BA">BA</option>
+<option value="CE">CE</option>
+<option value="DF">DF</option>
+<option value="ES">ES</option>
+<option value="GO">GO</option>
+<option value="MA">MA</option>
+<option value="MG">MG</option>
+<option value="MS">MS</option>
+<option value="MT">MT</option>
+<option value="PA">PA</option>
+<option value="PB">PB</option>
+<option value="PE">PE</option>
+<option value="PI">PI</option>
+<option value="PR">PR</option>
+<option value="RJ">RJ</option>
+<option value="RN">RN</option>
+<option value="RO">RO</option>
+<option value="RR">RR</option>
+<option value="RS">RS</option>
+<option value="SC">SC</option>
+<option value="SE">SE</option>
+<option value="TO">TO</option>
+</select>
+
+<label for="celular" class="m1"><i class="fas fa-mobile-alt"></i> Celular:</label>
+<input type="text" required size="9" id="celular" placeholder="(00) 00000-0000" maxlength="15" name="Celular:">
+
+<label for="email" class="m1"><i class="fas fa-envelope"></i> E-mail Profissional:</label>
+<input type="email" required size="8" id="email" placeholder="seu.email@exemplo.com" name="E-mail:">
+
+<label for="comentarios" class="m2"><i class="fas fa-comment-alt"></i> Comentários Adicionais (Resumo):</label>
+<textarea id="comentarios" rows="4" cols="25" placeholder="Use este campo para um breve resumo profissional (máx. 500 caracteres)" maxlength="500" name="Comentários"></textarea>
+
+</fieldset>
+
+<button type="reset" class="btn-limpar"><i class="fas fa-eraser"></i> Limpar Formulário</button>
+<button type="submit" class="btn-enviar"><i class="fas fa-paper-plane"></i> Enviar Cadastro</button>
+
+</form>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+<script>
+$(document).ready(function(){
+$("#cpf").mask('000.000.000-00', {reverse: true});
+$('#cep').mask('00000-000');
+$('#celular').mask('(00) 00000-0000');
+
+// JS para Animações Extras e Fundo de Partículas
+
+// 1. Efeito Glitch no Título
+const mainTitle = document.getElementById('main-title');
+let glitchInterval;
+
+function startGlitch() {
+mainTitle.classList.add('glitch-effect');
+}
+
+function stopGlitch() {
+mainTitle.classList.remove('glitch-effect');
+}
+
+// Inicia e para o glitch periodicamente
+setInterval(() => {
+const shouldGlitch = Math.random() < 0.3; // 30% de chance de glitch
+if (shouldGlitch) {
+startGlitch();
+setTimeout(stopGlitch, Math.random() * 500 + 100); // Glitch por 0.1 a 0.6 segundos
+}
+}, 2000); // Verifica a cada 2 segundos
+
+// 2. Animação de Pulsação Contínua nos Botões (JS para ativar a classe CSS)
+$('.btn-limpar').addClass('animated-pulse');
+$('.btn-enviar').addClass('animated-pulse');
+
+// 3. Fundo Animado de Partículas (Estrelas/Pixels)
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const numParticles = 150; // Mais partículas
+const particleSpeed = 0.5; // Velocidade das partículas
+const particleSize = 1.5; // Tamanho das partículas
+const particleColors = ['#00ffff', '#00ff88', '#0099ff', '#00ffaa']; // Cores neon
+
+function resizeCanvas() {
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+}
+
+class Particle {
+constructor() {
+this.x = Math.random() * canvas.width;
+this.y = Math.random() * canvas.height;
+this.size = Math.random() * particleSize + 0.5;
+this.speedX = Math.random() * 2 - 1; // -1 a 1
+this.speedY = Math.random() * 2 - 1; // -1 a 1
+this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
+this.opacity = Math.random() * 0.7 + 0.3; // Opacidade variável
+}
+
+update() {
+this.x += this.speedX * particleSpeed;
+this.y += this.speedY * particleSpeed;
+
+// Resetar partículas que saem da tela
+if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+this.x = Math.random() * canvas.width;
+this.y = Math.random() * canvas.height;
+this.opacity = Math.random() * 0.7 + 0.3;
+}
+}
+
+draw() {
+ctx.fillStyle = this.color;
+ctx.globalAlpha = this.opacity;
+ctx.shadowBlur = 10; // Adiciona um brilho
+ctx.shadowColor = this.color;
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ctx.fill();
+ctx.globalAlpha = 1; // Reseta a opacidade global
+ctx.shadowBlur = 0; // Reseta o shadow blur
+}
+}
+
+function initParticles() {
+particles = [];
+for (let i = 0; i < numParticles; i++) {
+particles.push(new Particle());
+}
+}
+
+function animateParticles() {
+requestAnimationFrame(animateParticles);
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+for (let i = 0; i < particles.length; i++) {
+particles[i].update();
+particles[i].draw();
+}
+}
+
+// Inicializa e anima as partículas
+resizeCanvas();
+initParticles();
+animateParticles();
+
+// Redimensiona o canvas quando a janela é redimensionada
+window.addEventListener('resize', () => {
+resizeCanvas();
+initParticles(); // Re-inicia as partículas para se ajustarem ao novo tamanho
+});
+
+});
+</script>
+</body>
+</html>

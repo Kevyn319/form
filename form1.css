@@ -1,0 +1,419 @@
+/* Importação da fonte Electrolize para um visual futurista */
+*{font-family: 'Electrolize', sans-serif; color: #ffffff;}
+
+/* Cores Neon */
+:root {
+--neon-blue: #00ffff;
+--neon-green: #00ff88;
+/* Sombra base mais nítida e intensa */
+--neon-shadow-blue: 0 0 15px #00ffff, 0 0 30px #00ffff, 0 0 50px #0000ff;
+--neon-shadow-green: 0 0 15px #00ff88, 0 0 30px #00ff88, 0 0 50px #00ff00;
+--input-shadow-color: rgba(0, 255, 255, 1);
+}
+
+/* --- DEFINIÇÕES DE ANIMAÇÕES NO MÁXIMO --- */
+
+/* Efeito de brilho "Vazante" (Flicker/Pulse) mais dramático e complexo para títulos e legendas */
+@keyframes neon-pulse {
+0%, 100% {
+text-shadow: 0 0 20px var(--neon-blue), 0 0 40px #0000ff, 0 0 70px #0000ff;
+opacity: 1;
+}
+10% { opacity: 0.9; text-shadow: 0 0 10px var(--neon-blue), 0 0 20px #0000ff; }
+20% { opacity: 1; text-shadow: 0 0 25px var(--neon-blue), 0 0 50px #0000ff, 0 0 90px #0000ff; }
+21% { opacity: 0.8; }
+22% { opacity: 1; }
+23% { opacity: 0.9; }
+24% { opacity: 1; }
+35% { opacity: 0.85; text-shadow: 0 0 12px var(--neon-blue), 0 0 25px #0000ff; }
+50% {
+text-shadow: 0 0 30px var(--neon-blue), 0 0 60px #0000ff, 0 0 100px #0000ff;
+opacity: 1;
+}
+51% { opacity: 0.7; }
+52% { opacity: 1; }
+53% { opacity: 0.75; }
+54% { opacity: 1; }
+70% { opacity: 0.9; text-shadow: 0 0 18px var(--neon-blue), 0 0 35px #0000ff; }
+}
+
+/* Animação de entrada mais dramática para o formulário */
+@keyframes slide-in-fade {
+0% { opacity: 0; transform: translateY(100px); filter: blur(10px); }
+50% { opacity: 0.5; filter: blur(5px); }
+100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Animação de brilho MUITO mais forte e visível para inputs, textareas e fieldsets */
+@keyframes box-pulse {
+0% { box-shadow: 0 0 10px var(--input-shadow-color), inset 0 0 4px var(--input-shadow-color); }
+50% { box-shadow: 0 0 35px var(--neon-blue), inset 0 0 15px var(--neon-blue); }
+100% { box-shadow: 0 0 10px var(--input-shadow-color), inset 0 0 4px var(--input-shadow-color); }
+}
+
+/* Animação de Glitch no texto (usado com JS) */
+@keyframes text-glitch {
+0%, 100% { text-shadow: none; transform: translateX(0); }
+20% { text-shadow: 2px 0 red, -2px 0 blue; transform: translateX(5px); }
+21% { text-shadow: -2px 0 red, 2px 0 blue; transform: translateX(-5px); }
+22% { text-shadow: 2px 0 green, -2px 0 magenta; transform: translateX(3px); }
+23% { text-shadow: -2px 0 green, 2px 0 magenta; transform: translateX(-3px); }
+}
+
+body{
+margin: 0;
+background-color: #000000;
+overflow-x: hidden;
+width:100vw;
+height:auto;
+min-height: 100vh;
+padding-top: 5vh; 
+position: relative;
+}
+
+/* Canvas para o fundo animado */
+#particle-canvas {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+}
+
+.m1, .m2{
+display:block;
+padding: 0;
+margin-top: 1.5rem; 
+color: var(--neon-blue);
+text-shadow: 0 0 5px var(--neon-blue);
+font-weight: normal; 
+}
+
+/* Estilo para os ícones dentro dos labels */
+.m1 i, .m2 i, legend i {
+margin-right: 0.5rem; 
+color: var(--neon-blue); 
+text-shadow: 0 0 8px var(--neon-blue); 
+}
+
+h1{
+text-align:center;
+color: var(--neon-blue);
+padding-bottom: 2rem;
+font-size: 2.5rem; 
+/* APLICANDO ANIMAÇÃO DE PULSAÇÃO MAIS INTENSA (via CSS) */
+text-shadow: 0 0 15px var(--neon-blue), 0 0 30px #0000ff, 0 0 45px #0000ff;
+font-weight: normal;
+animation: neon-pulse 2.5s infinite alternate;
+}
+
+/* Classe para o efeito de glitch via JS */
+h1.glitch-effect {
+animation: text-glitch 0.2s linear infinite;
+}
+
+main {
+width: 100%;
+}
+
+form{
+/* ALTERADO: LAYOUT REFINADO: Centraliza com largura definida - Reduzido de 500px para 400px */
+max-width: 400px; 
+margin: 0 auto; 
+padding: 2rem; 
+text-align: center; 
+/* APLICANDO ANIMAÇÃO DE ENTRADA MAIS DRAMÁTICA */
+animation: slide-in-fade 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+background-color: rgba(0,0,0,0.7);
+border-radius: 15px;
+position: relative;
+z-index: 1;
+}
+
+legend{
+text-align: center;
+font-size:1.6rem; 
+color: var(--neon-blue);
+padding-bottom: 1rem;
+/* APLICANDO ANIMAÇÃO DE PULSAÇÃO MAIS INTENSA */
+text-shadow: 0 0 12px var(--neon-blue), 0 0 25px var(--neon-blue);
+font-weight: normal;
+animation: neon-pulse 3.5s infinite alternate;
+}
+
+fieldset{
+border-radius:30px;
+background-color: #0a0a0a;
+width: 90%; 
+/* ALTERADO: max-width - Reduzido de 450px para 350px */
+max-width: 350px; 
+margin: 0 auto 2rem auto; 
+padding: 1.5rem;
+border: 2px solid var(--neon-blue);
+/* APLICANDO ANIMAÇÃO DE PULSAÇÃO NA BORDA MAIS INTENSA */
+box-shadow: 0 0 10px var(--neon-blue);
+animation: box-pulse 3s infinite alternate;
+text-align: left; 
+}
+
+/* Estilo para todos os campos de input de texto, email, data, url, select e TEXTAREA */
+input[type="text"], input[type="date"], input[type="email"], input[type="url"], select, textarea {
+background-color: #1a1a1a;
+border: 2px solid var(--neon-blue);
+color: #ffffff;
+padding: 0.8rem; 
+margin-top: 0.3rem;
+margin-bottom: 0.6rem;
+border-radius: 6px;
+box-sizing: border-box;
+width: 100%;
+/* APLICANDO ANIMAÇÃO DE PULSAÇÃO MAIS INTENSA */
+box-shadow: 0 0 8px var(--input-shadow-color);
+animation: box-pulse 2s infinite alternate;
+resize: vertical;
+}
+
+/* Ajuste para inputs de rádio */
+input[type="radio"] {
+width: auto;
+margin-right: 0.6rem;
+box-shadow: none;
+animation: none;
+}
+
+input[type="text"]:focus, input[type="date"]:focus, input[type="email"]:focus, input[type="url"]:focus, select:focus, textarea:focus {
+box-shadow: 0 0 30px var(--neon-blue), 0 0 60px rgba(0,255,255,0.5);
+outline: none;
+border-color: var(--neon-blue);
+animation: none;
+}
+
+/* Estilo para o grupo de rádio */
+.radio-group {
+margin-top: 0.5rem;
+margin-bottom: 1.2rem;
+}
+
+.radio-group label {
+display: inline-block;
+margin-right: 1.5rem;
+font-weight: normal;
+color: #ffffff;
+text-shadow: none;
+}
+
+/* --- ESTILO DOS BOTÕES --- */
+
+/* Estilo Base para todos os botões */
+button {
+background-color: #0a0a0a; 
+border-radius: 10px;
+cursor: pointer;
+padding: 1rem 1.5rem; 
+margin: 1.5rem 1rem;
+width: 200px;
+transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+font-weight: bold;
+text-transform: uppercase;
+letter-spacing: 2px;
+font-size: 1rem;
+position: relative;
+overflow: hidden;
+}
+
+/* Animações de Pulsação de Botões (Via CSS ativada por JS) */
+@keyframes button-neon-pulse-blue {
+0%, 100% { box-shadow: 0 0 15px var(--neon-blue), 0 0 30px var(--neon-blue); }
+50% { box-shadow: 0 0 30px var(--neon-blue), 0 0 60px var(--neon-blue), 0 0 90px rgba(0,255,255,0.7); }
+}
+
+@keyframes button-neon-pulse-green {
+0%, 100% { box-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-green); }
+50% { box-shadow: 0 0 30px var(--neon-green), 0 0 60px var(--neon-green), 0 0 90px rgba(0,255,136,0.7); }
+}
+
+/* Aplicação das animações nos botões */
+.btn-limpar {
+color: var(--neon-blue);
+border: 3px solid var(--neon-blue);
+box-shadow: var(--neon-shadow-blue);
+}
+
+.btn-limpar:hover {
+background-color: rgba(0, 255, 255, 0.2);
+box-shadow: 0 0 30px var(--neon-blue), 0 0 60px var(--neon-blue);
+}
+
+.btn-enviar {
+color: var(--neon-green);
+border: 3px solid var(--neon-green);
+box-shadow: var(--neon-shadow-green);
+}
+
+.btn-enviar:hover {
+background-color: rgba(0, 255, 136, 0.2);
+box-shadow: 0 0 30px var(--neon-green), 0 0 60px var(--neon-green);
+}
+
+.btn-limpar.animated-pulse {
+animation: button-neon-pulse-blue 3s infinite alternate ease-in-out;
+}
+
+.btn-enviar.animated-pulse {
+animation: button-neon-pulse-green 3s infinite alternate ease-in-out;
+}
+
+/* Estilo para ícones dentro dos botões */
+button i {
+margin-right: 0.6rem;
+font-size: 1.1rem;
+}
+
+.b1{display:block;}
+
+/* ======================================================= */
+/* --- MEDIA QUERIES PARA RESPONSIVIDADE OTIMIZADA --- */
+/* ======================================================= */
+
+/* Novo breakpoint para telas MUITO GRANDES (desktops wide e 4K) */
+@media (min-width: 1200px) {
+h1 {
+font-size: 3rem;
+}
+
+form {
+/* ALTERADO: Aumenta um pouco o form principal para telas grandes - Reduzido de 600px para 500px */
+max-width: 500px; 
+padding: 3rem;
+}
+
+fieldset {
+/* ALTERADO: Garante que os fieldsets escalem com o form - Reduzido de 550px para 450px */
+max-width: 450px; 
+padding: 2rem;
+}
+
+legend {
+font-size: 1.8rem;
+}
+}
+
+
+/* Telas entre 769px e 1199px (Desktops padrão) */
+@media (min-width: 769px) and (max-width: 1199px) {
+form {
+/* ALTERADO: Reduzido de 550px para 450px */
+max-width: 450px;
+}
+
+fieldset {
+/* ALTERADO: Reduzido de 480px para 380px */
+max-width: 380px; 
+}
+}
+
+
+/* Telas entre 551px e 768px (Tablets em modo retrato e telas de celular grandes) */
+@media (min-width: 551px) and (max-width: 768px) {
+form {
+/* ALTERADO: Reduzido de 450px para 400px */
+max-width: 400px;
+padding: 1.5rem;
+}
+
+fieldset {
+width: 95%; /* Aumenta a utilização de espaço */
+max-width: none;
+margin-left: auto;
+margin-right: auto;
+}
+
+h1 {
+font-size: 5vmin; 
+}
+
+legend {
+font-size: 4vmin;
+}
+
+button {
+width: 45%; 
+margin: 1rem 2%;
+padding: 0.8rem 1rem;
+font-size: 0.9rem;
+}
+}
+
+
+/* Telas menores que 550px (Geralmente celulares) */
+@media (max-width: 550px) {
+/* Ajustes na Base */
+body {
+padding-top: 3vh;
+}
+
+/* Ajustes no Formulário */
+form {
+padding: 1rem;
+max-width: 95%; 
+margin: 0 auto;
+}
+
+/* Ajustes no Título Principal */
+h1 {
+font-size: 7.5vw; /* Título escala com a largura da tela */
+padding: 0 5px 1rem 5px;
+}
+
+/* Ajustes no Fieldset */
+fieldset {
+width: 95%; /* Ocupa mais espaço horizontal */
+max-width: none;
+margin: 0 auto 1.5rem auto; 
+padding: 1rem;
+border-radius: 1.5rem;
+}
+
+/* Ajustes nas Legendas */
+legend {
+font-size: 1.2rem;
+}
+
+/* Ajustes nos Inputs e Labels */
+input[type="text"], input[type="date"], input[type="email"], input[type="url"], select, textarea {
+padding: 0.6rem; 
+font-size: 1rem;
+}
+
+/* Ajustes nos Botões: Empilhados e responsivos */
+button {
+width: 90%;
+display: block;
+margin: 0.8rem auto; 
+padding: 0.7rem 0; 
+font-size: 0.9rem;
+letter-spacing: 1px;
+}
+
+/* Ajuste no grupo de rádio */
+.radio-group label {
+margin-right: 0.8rem;
+font-size: 0.9rem;
+}
+}
+
+/* Telas menores que 380px (Celulares muito pequenos) */
+@media (max-width: 380px) {
+h1 {
+font-size: 8vw;
+}
+
+legend {
+font-size: 1.1rem;
+}
+
+form {
+padding: 0.5rem;
+}
+}
